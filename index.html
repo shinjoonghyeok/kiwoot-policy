@@ -1,115 +1,136 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>기웃기웃 - 아파트 이웃이 먹어본 동네 맛집 앱</title>
-<meta name="description" content="같은 아파트 이웃이 먹어본 동네 맛집을 지도와 리뷰로 기웃해 봐요. 오늘 뭐 먹지 고민될 땐 메뉴 룰렛까지, 전국 아파트에서 무료로 써요.">
+<meta name="description" content="같은 아파트 이웃이 먹어본 동네 맛집을 모아 보는 앱이에요. 별점 대신 이웃 몇 명이 먹어봤는지와 한마디 리뷰, 같은 동네 이웃 리뷰, 맛집 지도, 오늘 뭐 먹지 룰렛까지. 안드로이드와 아이폰에서 무료예요.">
 <link rel="canonical" href="https://kiwoot.com/">
 <meta name="naver-site-verification" content="acfbd9a961578be37bb06fcb9a3f16f14181e9ba" />
-<meta name="theme-color" content="#FAF7F3">
+<meta name="theme-color" content="#FFFDF9">
 <meta name="color-scheme" content="only light">
 <meta property="og:type" content="website"><meta property="og:site_name" content="기웃기웃"><meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="기웃기웃 - 아파트 이웃이 먹어본 동네 맛집 앱">
-<meta property="og:description" content="같은 아파트 이웃이 먹어본 동네 맛집을 지도와 리뷰로 기웃해 봐요. 오늘 뭐 먹지 고민될 땐 메뉴 룰렛까지, 전국 아파트에서 무료로 써요.">
+<meta property="og:description" content="별점 대신 우리 아파트 이웃 몇 명이 먹어봤는지와 짧은 한마디로 동네 맛집을 골라요. 안드로이드와 아이폰에서 무료예요.">
 <meta property="og:url" content="https://kiwoot.com/"><meta property="og:image" content="https://kiwoot.com/img/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preload" href="img/intro-poster.webp" as="image">
 <link rel="preload" href="fonts/jua-korean.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css">
+<link rel="preload" href="fonts/gowun-home.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css?v=3">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/img/favicon-192.png"><link rel="apple-touch-icon" href="/img/icon-192.png">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"MobileApplication","name":"기웃기웃","alternateName":"Kiwoot","description":"같은 아파트 이웃이 먹어본 동네 맛집을 모아 보는 앱. 먹어봤어요·리뷰·맛집 지도·이웃 추천 TOP·오늘 뭐 먹지 룰렛·도장.","operatingSystem":"Android, iOS","applicationCategory":"LifestyleApplication","inLanguage":"ko","url":"https://kiwoot.com/","installUrl":"https://play.google.com/store/apps/details?id=com.twoguns.kiwoot","image":"https://kiwoot.com/img/og.jpg?v=2","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@type":"Organization","name":"2Guns","email":"hello@kiwoot.com"}},
-{"@type":"WebSite","name":"기웃기웃","url":"https://kiwoot.com/","inLanguage":"ko"}
+{"@type":"MobileApplication","@id":"https://kiwoot.com/#app","name":"기웃기웃","alternateName":"Kiwoot","description":"같은 아파트 이웃이 먹어본 동네 맛집을 모아 보는 앱. 별점 대신 이웃 몇 명이 먹어봤는지와 짧은 리뷰로 가게를 고르고, 같은 동네 다른 아파트 이웃의 리뷰도 함께 본다.","operatingSystem":"Android, iOS","applicationCategory":"LifestyleApplication","inLanguage":"ko","url":"https://kiwoot.com/","installUrl":"https://play.google.com/store/apps/details?id=com.twoguns.kiwoot","sameAs":["https://play.google.com/store/apps/details?id=com.twoguns.kiwoot","https://apps.apple.com/kr/app/id6829109381"],"image":"https://kiwoot.com/img/og.jpg?v=2","screenshot":["https://kiwoot.com/img/site-today.webp","https://kiwoot.com/img/site-detail.webp"],"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@id":"https://kiwoot.com/#org"}},
+{"@type":"Organization","@id":"https://kiwoot.com/#org","name":"2Guns","url":"https://kiwoot.com/","logo":"https://kiwoot.com/img/icon-192.png","email":"hello@kiwoot.com"},
+{"@type":"WebSite","name":"기웃기웃","url":"https://kiwoot.com/","inLanguage":"ko","publisher":{"@id":"https://kiwoot.com/#org"}}
 ]}
 </script>
 </head>
 <body>
-<div id="intro" role="presentation"><video id="introv" src="img/intro.mp4" poster="img/intro-poster.webp" muted playsinline preload="auto"></video><button type="button" id="skip">건너뛰기</button></div>
+<!-- 입구 영상: 처음 방문했을 때 한 번만 (home.js 가 그때만 영상을 불러온다) -->
+<div id="intro" role="presentation" hidden><video id="introv" muted playsinline preload="none"></video><button type="button" id="skip">건너뛰기</button></div>
 
-<div class="wrap">
 <header class="top">
   <a class="brand" href="./"><img src="img/icon-192.png" alt="" width="36" height="36">기웃기웃</a>
-  <nav><label class="skipbox"><input type="checkbox" id="once"> 인트로 영상 건너뛰기</label><a class="keep" id="getapp" href="https://play.google.com/store/apps/details?id=com.twoguns.kiwoot&amp;referrer=utm_source%3Dkiwoot.com%26utm_medium%3Dhome">앱 받기</a></nav>
+  <a class="get" id="getapp" href="https://play.google.com/store/apps/details?id=com.twoguns.kiwoot&amp;referrer=utm_source%3Dkiwoot.com%26utm_medium%3Dhome">앱 받기</a>
 </header>
 
-<main id="top">
+<main>
 <section class="hero">
-  <div>
-    <span class="state"><i class="dot"></i>우리 동네에서 시작했어요</span>
-    <h1><span class="w">우리 아파트 이웃이</span><br><span class="w">먹어본 동네 맛집</span></h1>
-    <p class="lead">별점 대신 이웃의 한마디. 퇴근길에 뭘 먹을지 고민될 때, 같은 아파트 이웃이 뭘 먹었는지 기웃거려 보아요.</p>
-    <div class="btns"><a class="btn" href="https://play.google.com/store/apps/details?id=com.twoguns.kiwoot&amp;referrer=utm_source%3Dkiwoot.com%26utm_medium%3Dhome">Google Play에서 받기</a><a class="btn appstore" href="https://apps.apple.com/kr/app/id6829109381" hidden>App Store에서 받기</a><a class="btn ghost" href="#story">어떤 앱이에요?</a></div>
+  <div class="hero-text">
+    <h1>우리 아파트 이웃이<br>먹어본 동네 맛집</h1>
+    <p class="lead">엘리베이터에서 이웃에게 묻던 “거기 맛있어요?”를 앱으로 옮겼어요. 별점 대신 우리 아파트 이웃 몇 명이 먹어봤는지와 짧은 한마디가 있어요.</p>
+    <div class="btns">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.twoguns.kiwoot&amp;referrer=utm_source%3Dkiwoot.com%26utm_medium%3Dhome">Google Play에서 받기</a>
+      <a class="btn" href="https://apps.apple.com/kr/app/id6829109381">App Store에서 받기</a>
+    </div>
   </div>
-  <div class="stage"><img id="gi" src="img/giraffe/t_08.webp" width="439" height="566" alt="고개를 갸웃거리는 기웃이"></div>
-</section>
 
-<section class="story" id="story" aria-label="앱 화면">
-  <div class="phone-col"><div class="phone"><div class="scr">
-    <img src="img/shot-list.webp" class="on" alt="가게 목록 화면" width="540" height="1080">
-    <img src="img/shot-detail.webp" alt="가게 상세 화면" width="540" height="1080" loading="lazy">
-    <img src="img/shot-review.webp" alt="리뷰 쓰기 화면" width="540" height="1080" loading="lazy">
-  </div></div></div>
-  <div class="steps">
-    <article class="step on" data-i="0">
-      <span class="mark" style="--c:var(--stamp-peach)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--stamp-star)" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span>
-      <h2>먹어봤어요, 한 번 누르면 끝</h2>
-      <p>복잡한 리뷰를 쓰기 귀찮다면 간편하게 체크해 주세요.</p>
-      <div class="inline"><img src="img/shot-list.webp" alt="가게 목록 화면" width="540" height="1080" loading="lazy"></div>
-    </article>
-    <article class="step" data-i="1">
-      <span class="mark" style="--c:var(--stamp-mint)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--stamp-star)" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span>
-      <h2>이웃의 추천과 리뷰를 한곳에서</h2>
-      <p>이웃의 추천과 리뷰를 통해 맛집을 찾아보세요.</p>
-      <div class="inline"><img src="img/shot-detail.webp" alt="가게 상세 화면" width="540" height="1080" loading="lazy"></div>
-    </article>
-    <article class="step" data-i="2">
-      <span class="mark" style="--c:var(--stamp-sky)"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--stamp-star)" d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg></span>
-      <h2>추천, 별로, 태그까지 가볍게</h2>
-      <p>복잡하게 리뷰를 남기지 않아도 좋아요.</p>
-      <div class="inline"><img src="img/shot-review.webp" alt="리뷰 쓰기 화면" width="540" height="1080" loading="lazy"></div>
-    </article>
+  <div class="board-wrap">
+    <img class="peek" id="peek" src="img/kiwoot-peek.webp" width="420" height="387" alt="게시판 너머로 고개를 내민 기웃이">
+    <script>/* 12월 한 달(한국 시간, 앱 D-123·D-124 와 같은 기간): PM 이 승인한 크리스마스 기웃이(앱과 같은 그림) */
+    try{if(new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'})).getMonth()===11){var k=document.getElementById('peek');document.documentElement.classList.add('xm');k.src='season/christmas/kiwoot.png';k.width=512;k.height=737;k.alt='크리스마스 옷을 입고 게시판 너머로 고개를 내민 기웃이'}}catch(e){}</script>
+    <figure class="board" aria-label="이웃 한마디 예시">
+      <figcaption><span>우리 아파트 한마디</span><small>예시</small></figcaption>
+      <ul class="notes">
+        <li>정문 앞 칼국수집, 바지락 진짜 많이 줘요</li>
+        <li>빵집 소금빵은 10시에 나와요. 11시면 없어요</li>
+        <li>순대국집 새벽 2시까지 해요. 야근하고 들르기 좋아요</li>
+        <li>떡볶이 맵기 1단계도 꽤 매워요</li>
+        <li>치킨 배달 30분 걸렸는데 아직 따끈했어요</li>
+      </ul>
+    </figure>
   </div>
 </section>
 
-<section class="route" id="route" aria-label="방문 도장">
-  <h2>다녀온 곳마다 도장이 찍혀요</h2>
-  <p>내가 다녀간 맛집들의 기록을 확인할 수 있어요.</p>
-  <svg viewBox="0 0 900 270" role="img" aria-label="길을 따라 찍히는 방문 도장 열 개">
-    <path class="trail" id="trail" d="M50 70 C170 20 280 120 400 70 S640 20 760 80 C850 120 860 200 770 210 S560 245 430 205 S190 150 110 220"/>
-    <g id="stamps"></g>
-  </svg>
-  <div class="tip" id="tip" role="status"></div>
-  <p class="cap">도장에 마우스를 올리거나 눌러 보세요. 가게 이름은 예시예요.</p>
+<section class="feature">
+  <div class="copy">
+    <h2>오늘 우리 아파트는<br>뭘 먹었을까</h2>
+    <p>앱을 열면 오늘 이웃들이 다녀온 가게부터 보여요.</p>
+    <p>누가 언제 갔는지는 나오지 않아요. 가게 이름과 몇 명이 먹었는지만 나와요.</p>
+  </div>
+  <img class="shot" src="img/site-today.webp" width="720" height="1420" loading="lazy" alt="오늘 탭: 오늘 우리 아파트 이웃 7명이 먹어봤고 새 리뷰가 5개라는 요약과 이웃 소식 목록 (예시 데이터)">
+</section>
+
+<section class="feature">
+  <div class="copy">
+    <h2>별점 대신<br>‘먹어봤어요’</h2>
+    <p>가게마다 우리 아파트 이웃 몇 명이 먹어봤는지, 그중 몇 명이 추천했는지 보여요.</p>
+    <p>다녀왔다면 버튼 한 번이면 돼요. 리뷰는 쓰고 싶을 때만 써요.</p>
+  </div>
+  <img class="shot" src="img/site-detail.webp" width="720" height="1220" loading="lazy" alt="가게 화면: 이웃 38명이 먹어봤고 31명이 추천했다는 막대와 추천해요·별로예요·먹어봤어요 버튼 (예시 데이터)">
+</section>
+
+<section class="feature">
+  <div class="copy">
+    <h2>같은 동네 이웃 리뷰도<br>함께 봐요</h2>
+    <p>같은 동네(법정동)에 있는 다른 아파트 이웃이 남긴 리뷰도 가게 화면에 나와요.</p>
+    <p>그 리뷰에는 닉네임 대신 아파트 이름만 보여요. 내 닉네임과 동은 우리 아파트 이웃에게만 보여요.</p>
+  </div>
+  <img class="shot" src="img/site-dong.webp" width="720" height="700" loading="lazy" alt="같은 동네 이웃 리뷰: 느티마을 이웃, 솔내음 이웃처럼 아파트 이름으로만 표시된 리뷰 두 개 (예시 데이터)">
 </section>
 
 <section class="more">
-  <h2>이런 것도 있어요</h2>
+  <h2>그 밖에 할 수 있는 것</h2>
+  <dl>
+    <div><dt>오늘 뭐 먹지 룰렛</dt><dd>고르기 어려운 날엔 기웃이가 대신 골라 줘요.</dd></div>
+    <div><dt>동네 맛집 지도</dt><dd>걸어서 갈 만한 가게를 지도에서 찾아요.</dd></div>
+    <div><dt>방문 도장</dt><dd>먹어봤어요를 누른 가게마다 도장이 하나씩 쌓여요.</dd></div>
+    <div><dt>이름으로 찾기</dt><dd>여행지 가게도 이름으로 찾아 기록해 둬요.</dd></div>
+    <div><dt>물어보기</dt><dd>“이 근처 국밥집 어디가 나아요?”를 우리 아파트 이웃에게 물어요.</dd></div>
+    <div><dt>같이 먹기</dt><dd>배달비를 나누거나 같이 먹을 이웃을 구해요.</dd></div>
+    <div><dt>월간 기웃</dt><dd>이웃 기록이 쌓이면 매달 한 권씩 펴내요.</dd></div>
+    <div><dt>동네 아파트 대항전</dt><dd>주민 수에 맞춘 목표를 일요일 밤까지 이웃과 함께 채워요.</dd></div>
+  </dl>
+</section>
+
+<section class="promise">
+  <h2>기웃기웃이 지키는 것</h2>
   <ul>
-    <li><i class="dot"></i><div><b>오늘 뭐 먹지 룰렛</b><span>오늘 뭐 먹을지 고민될 땐 기웃이가 골라 줘요.</span></div></li>
-    <li><i class="dot"></i><div><b>우리 동네 지도</b><span>내 주변 맛집을 지도로 둘러봐요.</span></div></li>
-    <li><i class="dot"></i><div><b>이름으로 찾기</b><span>다른 동네나 여행지 가게도 이름으로 찾아 기록을 남겨요.</span></div></li>
-    <li><i class="dot"></i><div><b>같이 먹기</b><span>이웃과 배달비를 나누거나 같이 식사해요.</span></div></li>
-    <li><i class="dot"></i><div><b>우리 아파트 소식</b><span>어제 이웃들은 뭘 먹었는지 기웃해 봐요.</span></div></li>
-    <li><i class="dot"></i><div><b>물어보기</b><span>우리 아파트 이웃에게 맛집을 물어요.</span></div></li>
-    <li><i class="dot"></i><div><b>월간 기웃</b><span>이웃 기록이 쌓이면 매달 '월간 기웃'을 펴내요.</span></div></li>
-    <li><i class="dot"></i><div><b>동네 아파트 대항전</b><span>주민 수에 맞춘 목표를 일요일 밤까지 함께 채워요.</span></div></li>
+    <li>별점이 없어요. 먹어봤는지와 추천만 세요.</li>
+    <li>추천 순위는 광고로 바꿀 수 없어요.</li>
+    <li>광고에는 ‘광고’라고 적어 둬요.</li>
+    <li>호수는 받지 않아요.</li>
   </ul>
 </section>
 
-<section class="cta" id="cta">
-  <div class="peek-wrap"><img src="img/kiwoot-peek.webp" alt="" width="420" height="387" loading="lazy"></div>
-  <h2>우리 아파트 이웃을 기웃해 보세요</h2>
-  <p>같은 아파트 이웃이 먹어본 곳을 만나 보세요.</p>
-  <div class="btns"><a class="btn" href="https://play.google.com/store/apps/details?id=com.twoguns.kiwoot&amp;referrer=utm_source%3Dkiwoot.com%26utm_medium%3Dhome">Google Play에서 받기</a><a class="btn appstore" href="https://apps.apple.com/kr/app/id6829109381" hidden>App Store에서 받기</a></div>
+<section class="cta">
+  <div>
+    <h2>우리 아파트도 기웃해 보기</h2>
+    <p>전국 아파트 어디서나 무료예요. 아직 시작하지 않은 아파트는 앱에서 시작 신청을 할 수 있어요.</p>
+    <div class="btns">
+      <a class="btn" href="https://play.google.com/store/apps/details?id=com.twoguns.kiwoot&amp;referrer=utm_source%3Dkiwoot.com%26utm_medium%3Dhome">Google Play에서 받기</a>
+      <a class="btn" href="https://apps.apple.com/kr/app/id6829109381">App Store에서 받기</a>
+    </div>
+  </div>
+  <img src="img/kiwoot.webp" width="376" height="520" loading="lazy" alt="">
 </section>
 </main>
 
 <footer>
   <nav>
-    <a href="terms">이용약관 (Terms)</a><a href="privacy">개인정보처리방침 (Privacy)</a><a href="community">커뮤니티 운영정책</a><a href="regions">지역별 안내</a><a href="blog/">기웃기웃 이야기</a><a href="child-safety">아동 안전 표준</a><a href="delete-account">계정 삭제 (Delete account)</a>
+    <a href="blog/">기웃기웃 이야기</a><a href="regions">지역별 안내</a><a href="terms">이용약관 (Terms)</a><a href="privacy">개인정보처리방침 (Privacy)</a><a href="community">커뮤니티 운영정책</a><a href="child-safety">아동 안전 표준</a><a href="delete-account">계정 삭제 (Delete account)</a>
   </nav>
-  <p>기웃기웃(Kiwoot) · 운영: 2Guns · 문의 <a href="mailto:hello@kiwoot.com">hello@kiwoot.com</a> · 개인정보·계정 삭제 <a href="mailto:privacy@kiwoot.com">privacy@kiwoot.com</a></p>
+  <p>기웃기웃(Kiwoot), 운영 2Guns<br>문의 <a href="mailto:hello@kiwoot.com">hello@kiwoot.com</a>, 개인정보·계정 삭제 <a href="mailto:privacy@kiwoot.com">privacy@kiwoot.com</a></p>
 </footer>
-</div>
-<script src="home.js" defer></script>
+<script src="home.js?v=3" defer></script>
 </body></html>

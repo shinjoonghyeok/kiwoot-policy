@@ -6,7 +6,14 @@
   <atom:link href="https://kiwoot.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
   <description>기웃기웃을 더 잘 쓰는 방법과 기능 이야기 — 아파트 이웃이 먹어본 동네 맛집, 월간 기웃, 우리 아파트 투표.</description>
   <language>ko</language>
-  <lastBuildDate>Fri, 13 Nov 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>같은 동네 다른 아파트 이웃의 리뷰, 이렇게 보여요</title>
+    <link>https://kiwoot.com/blog/dong-reviews</link>
+    <guid isPermaLink="true">https://kiwoot.com/blog/dong-reviews</guid>
+    <description>12월 8일부터 가게 화면에 같은 동네(법정동) 다른 아파트 이웃의 리뷰도 보여요. 무엇이 보이고 무엇이 보이지 않는지 정리했어요.</description>
+    <pubDate>Tue, 08 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
   <item>
     <title>아파트 이웃이 먹어본 곳으로 오늘 저녁 고르기</title>
     <link>https://kiwoot.com/blog/neighbors-dinner</link>
