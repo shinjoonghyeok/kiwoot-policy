@@ -23,6 +23,9 @@ main,.top,footer{max-width:1080px;margin-inline:auto;padding-inline:var(--gutter
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:22px;color:var(--ink);text-decoration:none}
 .brand img{width:36px;height:36px;border-radius:11px}
+.top .side{display:flex;align-items:center;gap:14px}
+.owner{font-family:var(--display);font-size:16px;color:var(--muted);text-decoration:none;padding:8px 4px}
+.owner:hover{color:var(--ink)}
 .get{font-family:var(--display);font-size:16px;text-decoration:none;color:var(--accent-ink);background:var(--accent);padding:8px 18px;border-radius:999px}
 
 /* 히어로 */
