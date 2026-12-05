@@ -11,8 +11,8 @@
 <meta property="og:description" content="근처 아파트를 골라 우리 가게 쿠폰을 보내고, 몇 명이 와서 썼는지 확인해요. 사전 신청을 받고 있어요.">
 <meta property="og:url" content="https://kiwoot.com/owner"><meta property="og:image" content="https://kiwoot.com/img/og.jpg?v=2">
 <link rel="preload" href="fonts/jua-korean.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/gowun-home.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="home.css?v=3">
+<link rel="preload" href="fonts/gowun-dodum-kr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css?v=4">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png"><link rel="apple-touch-icon" href="/img/icon-192.png">
 <style>
 /* 사장님 안내 (D-132 설계, 준비 중) — 홈페이지(home.css) 토큰·구성을 그대로 쓰고 이 페이지에만 필요한 것만 */
@@ -60,17 +60,18 @@
 .apply p{color:var(--muted);margin-top:14px;max-width:32em}
 .finder{display:grid;gap:12px;margin-top:22px;max-width:520px}
 .finder label{display:grid;gap:6px;font-size:14.5px;color:var(--muted)}
-.finder select,.finder input{font:16px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.finder select,.finder input{font:16px/1.4 var(--body);color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
 .finder input:disabled{background:#F6F1EC}
 #res{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--white);max-height:320px;overflow:auto}
 #res:empty{display:none}
-#res li button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;width:100%;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:var(--ink)}
+#res li button{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;gap:10px;width:100%;padding:12px 14px;border-top:1px solid var(--line);cursor:pointer;font:16px/1.4 var(--body);color:var(--ink)}
 #res li:first-child button{border-top:0}
+#res li button b{font-weight:400}
 #res li button span{color:var(--muted);font-size:14px;white-space:nowrap}
 #res li button:hover,#res li button:focus-visible{background:#F6F1EC}
 .picked{margin-top:18px;max-width:520px;background:var(--white);border:1px solid var(--accent);border-radius:16px;padding:16px 18px}
 .picked p{margin:0;color:var(--ink)}
-.picked b{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:18px}
+.picked b{font-family:var(--display);font-weight:400;font-size:19px}
 .picked span{color:var(--muted)}
 .picked .btns{margin-top:12px}
 .apply .cap{font-size:13.5px;margin-top:8px}
