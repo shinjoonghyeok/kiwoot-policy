@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>기웃기웃 사장님 - 가게 근처 아파트 이웃에게 우리 가게 쿠폰을</title>
-<meta name="description" content="기웃기웃 사장님은 어느 아파트 이웃이 우리 가게를 찾는지 보고, 그 아파트 이웃에게만 쿠폰을 보내는 서비스예요. 지금은 준비 중이고 사전 신청을 받고 있어요.">
+<title>기웃기웃 사장님 - 근처 아파트 이웃을 우리 가게 단골로</title>
+<meta name="description" content="어느 아파트 이웃이 우리 가게를 찾는지 보고, 그 아파트 이웃을 쿠폰으로 가게에 불러요. 몇 명이 와서 쓰고 다시 왔는지 숫자로 봐요. 지금은 준비 중이고 사전 신청을 받고 있어요.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://kiwoot.com/owner">
 <meta name="theme-color" content="#FFFDF9">
@@ -23,6 +23,13 @@
 .feature .cap{font-size:13px;color:var(--muted);margin-top:8px}
 .pair{display:flex;gap:14px}
 .pair img{width:calc(50% - 7px)}
+.gains{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
+.gains h2{font-size:clamp(28px,3.8vw,40px)}
+.gains dl{margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,64px)}
+.gains dl div{padding-block:18px;border-top:1px solid var(--line)}
+.gains dt{font-family:var(--display);font-size:22px}
+.gains dd{margin:4px 0 0;color:var(--muted);font-size:16.5px}
+@media (max-width:560px){.gains dl{grid-template-columns:1fr}}
 .apply{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
 .apply p{color:var(--muted);margin-top:14px;max-width:32em}
 .apply .mail{font-family:var(--display);font-size:clamp(20px,2.6vw,24px);color:var(--ink);margin-top:18px}
@@ -37,9 +44,20 @@
 <main>
 <section class="o-hero">
   <span class="status">준비 중 · 사전 신청을 받고 있어요</span>
-  <h1>가게 근처 아파트 이웃에게<br>우리 가게만의 쿠폰을</h1>
-  <p class="lead">기웃기웃은 같은 아파트 이웃이 먹어본 동네 맛집을 모으는 앱이에요. 사장님은 어느 아파트 이웃이 우리 가게를 찾는지 보고, 그 아파트 이웃에게만 쿠폰을 보낼 수 있어요.</p>
+  <h1>근처 아파트 이웃을<br>우리 가게 단골로</h1>
+  <p class="lead">기웃기웃은 같은 아파트 이웃이 먹어본 동네 맛집을 모으는 앱이에요. 사장님은 어느 아파트 이웃이 우리 가게를 찾는지 보고, 그 아파트 이웃을 쿠폰으로 가게에 불러요. 몇 명이 와서 쓰고 다시 왔는지는 숫자로 남아요.</p>
   <div class="btns"><a class="btn" href="mailto:hello@kiwoot.com?subject=%EA%B8%B0%EC%9B%83%EA%B8%B0%EC%9B%83%20%EC%82%AC%EC%9E%A5%EB%8B%98%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD">메일로 사전 신청하기</a></div>
+</section>
+
+<section class="gains">
+  <h2>사장님께 좋은 점</h2>
+  <dl>
+    <div><dt>새 손님이 와요</dt><dd>가게 근처 아파트 중 우리 가게를 아직 모르는 이웃에게 닿아요. 같은 아파트 이웃끼리 먹어본 곳이 퍼지는 앱이라, 한 번 온 이웃의 기록이 다음 이웃을 데려와요.</dd></div>
+    <div><dt>와서 쓴 만큼만 나가요</dt><dd>보여 주기만 하는 광고와 달리, 이웃이 가게에 와서 쿠폰을 쓸 때만 혜택이 나가요. 수량과 기간을 사장님이 정해서 들어갈 비용을 미리 알아요.</dd></div>
+    <div><dt>효과가 숫자로 보여요</dt><dd>받은 이웃, 쓴 이웃, 30일 안에 다시 온 이웃까지 아파트별로 보여요. 전단지나 광고처럼 "효과가 있었나?" 짐작하지 않아도 돼요.</dd></div>
+    <div><dt>한가한 시간을 채워요</dt><dd>평일 오후처럼 쿠폰을 쓸 수 있는 요일과 시간을 정해서, 손님이 뜸한 때 이웃을 불러요.</dd></div>
+    <div><dt>가게로 오는 손님이에요</dt><dd>배달이 아니라 가게에서 쓰는 쿠폰이라, 매장과 포장 손님이 늘어요.</dd></div>
+  </dl>
 </section>
 
 <section class="feature">
@@ -55,7 +73,7 @@
   <div class="copy">
     <h2>서비스 줄지 할인할지<br>고르기만 하면 돼요</h2>
     <p>음료 한 잔 같은 서비스나 금액 할인 중에 고르고, 어느 아파트 이웃에게 몇 장을 언제까지 보낼지 정해요.</p>
-    <p>"이웃 20명이 원하면 그때 열기"를 켜 두면, 사람이 모였을 때만 쿠폰이 열려요.</p>
+    <p>쓸 수 있는 요일과 시간도 정해요. "이웃 20명이 원하면 그때 열기"를 켜 두면, 사람이 모였을 때만 쿠폰이 열려요.</p>
   </div>
   <div><img class="o-shot" src="img/owner-make.webp" width="720" height="1520" loading="lazy" alt="쿠폰 만들기 화면 예시: 서비스 또는 금액 할인, 대상 아파트, 수량, 기간, 이웃 20명이 원하면 그때 열기"><p class="cap">예시 화면</p></div>
 </section>
@@ -81,7 +99,7 @@
 
 <section class="apply">
   <h2>사전 신청</h2>
-  <p>가게 이름과 지역을 메일로 보내 주시면, 시작할 때 먼저 알려 드려요. 보내 주신 내용은 시작 안내에만 써요.</p>
+  <p>가게 이름과 지역을 메일로 보내 주시면, 시작할 때 먼저 알려 드려요. 비용도 그때 먼저 안내해요. 보내 주신 내용은 시작 안내에만 써요.</p>
   <p class="mail"><a href="mailto:hello@kiwoot.com?subject=%EA%B8%B0%EC%9B%83%EA%B8%B0%EC%9B%83%20%EC%82%AC%EC%9E%A5%EB%8B%98%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD">hello@kiwoot.com</a></p>
 </section>
 </main>
