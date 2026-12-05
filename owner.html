@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>기웃기웃 사장님 - 근처 아파트 이웃을 우리 가게 단골로</title>
-<meta name="description" content="어느 아파트 이웃이 우리 가게를 찾는지 보고, 그 아파트 이웃을 쿠폰으로 가게에 불러요. 몇 명이 와서 쓰고 다시 왔는지 숫자로 봐요. 지금은 준비 중이고 사전 신청을 받고 있어요.">
+<title>기웃기웃 사장님 - 전단지 대신 길 건너 아파트에 쿠폰 한 장</title>
+<meta name="description" content="쿠폰 받을 아파트를 사장님이 고르고, 몇 명이 와서 쓰고 다시 왔는지 확인해요. 기웃기웃 사장님은 준비 중이고 사전 신청을 받고 있어요.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://kiwoot.com/owner">
 <meta name="theme-color" content="#FFFDF9">
@@ -16,6 +16,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/img/favicon-96.png"><link rel="apple-touch-icon" href="/img/icon-192.png">
 <style>
 /* 사장님 안내 (D-132 설계, 준비 중) — 홈페이지(home.css) 토큰·구성을 그대로 쓰고 이 페이지에만 필요한 것만 */
+.nw{white-space:nowrap}
 .status{display:inline-block;margin-bottom:18px;font-size:15px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 14px;background:var(--white)}
 .o-hero{padding-block:clamp(24px,6vw,64px) clamp(48px,7vw,80px)}
 .o-hero .lead{max-width:32em}
@@ -25,6 +26,14 @@
 .pair img{width:calc(50% - 7px)}
 .gains{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
 .gains h2{font-size:clamp(28px,3.8vw,40px)}
+.vs{width:100%;margin-top:24px;border-collapse:collapse;font-size:16.5px}
+.vs th,.vs td{text-align:left;padding:14px 10px;border-top:1px solid var(--line);vertical-align:top}
+.vs thead th{font-family:var(--display);font-weight:400;font-size:18px;border-top:0;color:var(--muted)}
+.vs thead th:last-child{color:var(--accent)}
+.vs tbody th{font-weight:400;color:var(--muted);width:22%;white-space:nowrap}
+.vs td:last-child{font-family:var(--display);font-size:18px;color:var(--ink)}
+.vs td:nth-child(2){color:var(--muted)}
+.gains .cap{font-size:13.5px;color:var(--muted);margin-top:10px}
 .gains dl{margin:28px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,5vw,64px)}
 .gains dl div{padding-block:18px;border-top:1px solid var(--line)}
 .gains dt{font-family:var(--display);font-size:22px}
@@ -43,63 +52,65 @@
 
 <main>
 <section class="o-hero">
-  <span class="status">준비 중 · 사전 신청을 받고 있어요</span>
-  <h1>근처 아파트 이웃을<br>우리 가게 단골로</h1>
-  <p class="lead">기웃기웃은 같은 아파트 이웃이 먹어본 동네 맛집을 모으는 앱이에요. 사장님은 어느 아파트 이웃이 우리 가게를 찾는지 보고, 그 아파트 이웃을 쿠폰으로 가게에 불러요. 몇 명이 와서 쓰고 다시 왔는지는 숫자로 남아요.</p>
-  <div class="btns"><a class="btn" href="mailto:hello@kiwoot.com?subject=%EA%B8%B0%EC%9B%83%EA%B8%B0%EC%9B%83%20%EC%82%AC%EC%9E%A5%EB%8B%98%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD">메일로 사전 신청하기</a></div>
+  <span class="status">준비 중 · 사전 신청 받는 중</span>
+  <h1>전단지 대신,<br>길 건너 아파트에 <span class="nw">쿠폰 한 장</span></h1>
+  <p class="lead">기웃기웃은 아파트 주민들이 동네 맛집 기록을 나누는 앱이에요. 쿠폰 받을 아파트는 사장님이 고르고, 몇 명이 와서 썼는지까지 확인할 수 있어요.</p>
+  <div class="btns"><a class="btn" href="mailto:hello@kiwoot.com?subject=%EA%B8%B0%EC%9B%83%EA%B8%B0%EC%9B%83%20%EC%82%AC%EC%9E%A5%EB%8B%98%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD">메일로 사전 신청</a></div>
 </section>
 
 <section class="gains">
-  <h2>사장님께 좋은 점</h2>
-  <dl>
-    <div><dt>새 손님이 와요</dt><dd>가게 근처 아파트 중 우리 가게를 아직 모르는 이웃에게 닿아요. 같은 아파트 이웃끼리 먹어본 곳이 퍼지는 앱이라, 한 번 온 이웃의 기록이 다음 이웃을 데려와요.</dd></div>
-    <div><dt>와서 쓴 만큼만 나가요</dt><dd>보여 주기만 하는 광고와 달리, 이웃이 가게에 와서 쿠폰을 쓸 때만 혜택이 나가요. 수량과 기간을 사장님이 정해서 들어갈 비용을 미리 알아요.</dd></div>
-    <div><dt>효과가 숫자로 보여요</dt><dd>받은 이웃, 쓴 이웃, 30일 안에 다시 온 이웃까지 아파트별로 보여요. 전단지나 광고처럼 "효과가 있었나?" 짐작하지 않아도 돼요.</dd></div>
-    <div><dt>한가한 시간을 채워요</dt><dd>평일 오후처럼 쿠폰을 쓸 수 있는 요일과 시간을 정해서, 손님이 뜸한 때 이웃을 불러요.</dd></div>
-    <div><dt>가게로 오는 손님이에요</dt><dd>배달이 아니라 가게에서 쓰는 쿠폰이라, 매장과 포장 손님이 늘어요.</dd></div>
-  </dl>
+  <h2>전단지와 다른 점</h2>
+  <table class="vs">
+    <thead><tr><th></th><th>전단지</th><th>기웃기웃 쿠폰</th></tr></thead>
+    <tbody>
+      <tr><th>받는 사람</th><td>동네 아무 집</td><td>사장님이 고른 아파트 주민</td></tr>
+      <tr><th>비용</th><td>인쇄·배포비를 먼저</td><td>와서 쓴 손님 몇 명분의 혜택</td></tr>
+      <tr><th>효과</th><td>알기 어려움</td><td>받은 수 · 쓴 수 · 다시 온 수</td></tr>
+      <tr><th>시간</th><td>정할 수 없음</td><td>평일 오후처럼 비는 시간만</td></tr>
+    </tbody>
+  </table>
+  <p class="cap">기웃기웃 이용료는 시작할 때 안내해요.</p>
 </section>
 
 <section class="feature">
   <div class="copy">
-    <h2>우리 가게를 기다리는<br>이웃 수부터 보여요</h2>
-    <p>"○○아파트 이웃 40명이 원해요", "이번 달 이웃 15명이 다녀갔어요"처럼 아파트별 숫자로 보여요.</p>
-    <p>누가 다녀갔는지는 보이지 않아요. 아파트별 숫자만 보여요.</p>
+    <h2>어느 아파트가<br>우리 가게를 찾을까</h2>
+    <p>아파트별로 이번 달 몇 명이 다녀갔고, 몇 명이 쿠폰을 기다리는지 나와요.</p>
+    <p>누가 왔는지는 사장님께도 보이지 않아요.</p>
   </div>
   <div><img class="o-shot" src="img/owner-home.webp" width="720" height="1520" loading="lazy" alt="사장님 첫 화면 예시: 햇살마을 이웃 40명이 원해요, 이번 달 우리 가게를 찾은 이웃 수, 진행 중인 쿠폰의 받은 수와 쓴 수"><p class="cap">예시 화면 · 가게와 숫자는 예시예요</p></div>
 </section>
 
 <section class="feature">
   <div class="copy">
-    <h2>서비스 줄지 할인할지<br>고르기만 하면 돼요</h2>
-    <p>음료 한 잔 같은 서비스나 금액 할인 중에 고르고, 어느 아파트 이웃에게 몇 장을 언제까지 보낼지 정해요.</p>
-    <p>쓸 수 있는 요일과 시간도 정해요. "이웃 20명이 원하면 그때 열기"를 켜 두면, 사람이 모였을 때만 쿠폰이 열려요.</p>
+    <h2>음료 한 잔이면<br>충분해요</h2>
+    <p>서비스나 금액 할인 중 하나. 아파트, 장수, 기간, 쓸 수 있는 시간만 정하면 끝이에요.</p>
+    <p>20명이 모였을 때만 열리게 걸어 둘 수도 있어요.</p>
   </div>
   <div><img class="o-shot" src="img/owner-make.webp" width="720" height="1520" loading="lazy" alt="쿠폰 만들기 화면 예시: 서비스 또는 금액 할인, 대상 아파트, 수량, 기간, 이웃 20명이 원하면 그때 열기"><p class="cap">예시 화면</p></div>
 </section>
 
 <section class="feature">
   <div class="copy">
-    <h2>쿠폰은 가게에서<br>번호로 확인해요</h2>
-    <p>이웃이 쿠폰을 쓰면 6자리 번호와 QR이 떠요. 사장님이나 직원이 번호를 넣거나 QR을 찍으면 사용돼요.</p>
-    <p>번호는 10분 동안 한 번만, 이 가게 쿠폰에만 맞아요. 따로 기계는 필요 없어요.</p>
+    <h2>계산대에서<br>번호 여섯 자리</h2>
+    <p>손님 폰에 뜬 번호를 사장님 폰에 넣거나 QR을 찍으면 사용 처리돼요. 단말기는 필요 없어요.</p>
+    <p>번호는 10분 안에 한 번만 쓸 수 있어요.</p>
   </div>
   <div class="pair"><img class="o-shot" src="img/owner-code.webp" width="720" height="1520" loading="lazy" alt="이웃 앱 예시: 쿠폰 사용 번호 482 917 과 QR"><img class="o-shot" src="img/owner-check.webp" width="720" height="1520" loading="lazy" alt="사장님 화면 예시: 손님 쿠폰 확인, 6자리 번호 입력, 사용됐어요"></div>
 </section>
 
 <section class="promise">
-  <h2>기웃기웃이 지키는 것</h2>
+  <h2>이건 바꾸지 않아요</h2>
   <ul>
-    <li>이웃 추천 순위는 쿠폰이나 광고로 바꿀 수 없어요.</li>
-    <li>쿠폰에는 '혜택'이라고 표시해요.</li>
-    <li>누가 쿠폰을 받고 썼는지는 사장님께도 보이지 않아요.</li>
-    <li>할인은 가게에서 바로 드리고, 앱에서 결제하지 않아요.</li>
+    <li>주민 추천 순위는 쿠폰으로 살 수 없어요.</li>
+    <li>누가 쿠폰을 썼는지는 사장님께도 보이지 않아요.</li>
+    <li>쿠폰에는 '혜택' 표시가 붙어요.</li>
   </ul>
 </section>
 
 <section class="apply">
   <h2>사전 신청</h2>
-  <p>가게 이름과 지역을 메일로 보내 주시면, 시작할 때 먼저 알려 드려요. 비용도 그때 먼저 안내해요. 보내 주신 내용은 시작 안내에만 써요.</p>
+  <p>가게 이름과 동네만 적어 보내 주세요. 시작하면 비용과 함께 가장 먼저 알려 드려요. 보내 주신 내용은 이 안내에만 써요.</p>
   <p class="mail"><a href="mailto:hello@kiwoot.com?subject=%EA%B8%B0%EC%9B%83%EA%B8%B0%EC%9B%83%20%EC%82%AC%EC%9E%A5%EB%8B%98%20%EC%82%AC%EC%A0%84%20%EC%8B%A0%EC%B2%AD">hello@kiwoot.com</a></p>
 </section>
 </main>
