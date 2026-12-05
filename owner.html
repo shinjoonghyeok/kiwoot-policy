@@ -43,15 +43,18 @@
 @media (max-width:560px){.gains dl{grid-template-columns:1fr}.vs{font-size:15px}.vs th,.vs td{padding:12px 6px}.vs tbody th{white-space:normal;width:19%;font-size:13.5px}.vs thead th{font-size:16px}.vs td:last-child{font-size:16.5px;width:42%}}
 .plans{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
 .plans h2{font-size:clamp(28px,3.8vw,40px)}
-.plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:26px}
+.plan-grid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr);gap:14px;align-items:stretch;margin-top:26px}
 .plan{border-radius:20px;padding:22px 22px 18px;background:var(--white);border:1px solid var(--line)}
-.plan.free{border:2px solid var(--accent)}
+.plan.paid{border:2px solid var(--accent)}
 .plan h3{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 10px}
-.plan.free h3{color:var(--accent)}
+.plan.paid h3{color:var(--accent)}
 .plan ul{margin:0;padding-left:1.1em}
 .plan li{margin:6px 0;font-size:16.5px}
+.plan .sub{font-size:14.5px;color:var(--muted);margin:-4px 0 10px}
+.plan.paid .sub{color:var(--accent);font-family:var(--display);font-size:16px}
+.plus-sign{align-self:center;font-family:var(--display);font-size:40px;color:var(--accent);line-height:1}
 .plan .cap{font-size:13.5px;color:var(--muted);margin-top:12px}
-@media (max-width:560px){.plan-grid{grid-template-columns:1fr}}
+@media (max-width:760px){.plan-grid{grid-template-columns:1fr;gap:6px}.plus-sign{justify-self:center;font-size:34px}}
 .apply{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
 .apply p{color:var(--muted);margin-top:14px;max-width:32em}
 .finder{display:grid;gap:12px;margin-top:22px;max-width:520px}
@@ -89,24 +92,31 @@
 </section>
 
 <section class="plans">
-  <h2>결제하지 않아도<br>이만큼 써요</h2>
+  <h2>무료로도 쓰고,<br>더 필요하면 플러스</h2>
   <div class="plan-grid">
     <div class="plan free">
       <h3>무료</h3>
+      <p class="sub">가입만 하면 누구나</p>
       <ul>
-        <li>아파트별로 우리 가게를 찾은 이웃 수</li>
-        <li>매달 가게 리포트</li>
+        <li>어느 아파트에서 손님이 오는지 보기</li>
+        <li>매달 가게 리포트 받기</li>
         <li>메뉴와 사장님 한마디 올리기</li>
-        <li>쿠폰을 기다리는 이웃 수</li>
+        <li>쿠폰 보내기 (한 달에 한 번)</li>
       </ul>
     </div>
+    <div class="plus-sign" aria-hidden="true">+</div>
     <div class="plan paid">
-      <h3>쿠폰을 보낼 때만</h3>
+      <h3>플러스</h3>
+      <p class="sub">무료로 하던 건 그대로 쓰고, 여기에 더해서</p>
       <ul>
-        <li>고른 아파트 이웃에게 쿠폰 보내기</li>
-        <li>쿠폰을 받은 수 · 쓴 수 · 다시 온 수</li>
+        <li>쿠폰을 원하는 만큼 보내기 (요일·시간도 정해서)</li>
+        <li>새 쿠폰을 이웃 휴대폰에 알림으로 알리기</li>
+        <li>한 번 왔던 손님, 한동안 안 온 손님만 골라 쿠폰 보내기</li>
+        <li>더 자세한 리포트 (요일·시간별 손님, 다시 온 손님, 근처 비슷한 가게와 비교)</li>
+        <li>앱 첫 화면 '근처 혜택'에 우리 가게 보이기</li>
+        <li>직원도 함께 쓰기</li>
       </ul>
-      <p class="cap">비용은 시작할 때 먼저 안내해요.</p>
+      <p class="cap">플러스는 매달 내는 구독이에요. 첫 달은 할인된 가격으로 써 볼 수 있어요(가게당 한 번). 비용은 시작할 때 먼저 안내해요.</p>
     </div>
   </div>
 </section>
