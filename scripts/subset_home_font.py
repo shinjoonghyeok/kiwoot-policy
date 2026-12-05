@@ -1,7 +1,7 @@
 """홈페이지 본문 글꼴(고운돋움) 작은 파일 만들기.
 
-index.html 에 쓰인 글자만 담아 fonts/gowun-home.woff2 로 저장한다 (전체 글꼴은 수 MB 라 그대로 쓰지 않는다).
-index.html 문구를 바꾸면 다시 돌린다. 빠진 글자는 시스템 글꼴로 보일 뿐 깨지지는 않는다.
+index.html · owner.html 에 쓰인 글자만 담아 fonts/gowun-home.woff2 로 저장한다 (전체 글꼴은 수 MB 라 그대로 쓰지 않는다).
+두 페이지 문구를 바꾸면 다시 돌린다. 빠진 글자는 시스템 글꼴로 보일 뿐 깨지지는 않는다.
 
   pip install fonttools brotli
   curl -sSLo /tmp/GowunDodum-Regular.ttf https://github.com/google/fonts/raw/main/ofl/gowundodum/GowunDodum-Regular.ttf
@@ -19,8 +19,11 @@ from fontTools import subset
 ROOT = Path(__file__).resolve().parent.parent
 
 
+PAGES = ("index.html", "owner.html")
+
+
 def page_text() -> str:
-    s = (ROOT / "index.html").read_text(encoding="utf-8")
+    s = "\n".join((ROOT / p).read_text(encoding="utf-8") for p in PAGES if (ROOT / p).exists())
     s = re.sub(r"<script\b.*?</script>", " ", s, flags=re.S)
     s = re.sub(r"<style\b.*?</style>", " ", s, flags=re.S)
     alts = " ".join(re.findall(r'alt="([^"]*)"', s))
