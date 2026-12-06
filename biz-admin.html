@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>기웃기웃 사장님 관리</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#FFFDF9">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="home.css?v=4">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+/* 사장님 관리 (D-133) — PM 만. 신청 한 건 = 카드 한 장: 등록증 사진 | 고른 가게 | 입력한 사업자 정보 | 자동 확인 */
+.adm{max-width:640px}
+.adm h1{font-size:30px;margin-top:8px}
+.cap{font-size:14px;color:var(--muted)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+.card h2{font-size:21px}
+.card .area{color:var(--muted);font-size:14.5px}
+.card img{display:block;width:100%;border-radius:10px;border:1px solid var(--line);margin-top:12px;background:#F6F1EC;min-height:120px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;font-size:15px}
+dt{color:var(--muted)}
+dd{margin:0;font-variant-numeric:tabular-nums}
+.chk{list-style:none;margin:10px 0 0;padding:0;font-size:15px}
+.chk li{padding:2px 0}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.acts button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--white);font:16px var(--display);color:var(--ink);cursor:pointer}
+.acts .ok{grid-column:1 / -1;background:var(--accent);color:#fff;border:0}
+.recent{list-style:none;margin:8px 0 0;padding:0;font-size:14.5px}
+.recent li{padding:8px 0;border-top:1px solid var(--line)}
+.go{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--accent);color:#fff;border:0;font:18px var(--display);width:100%;margin-top:20px;cursor:pointer}
+.top button{all:unset;cursor:pointer;color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="biz"><img src="img/icon-192.png" alt="" width="36" height="36">사장님 관리</a><button type="button" id="out" hidden>로그아웃</button></header>
+<main class="adm">
+  <p class="cap" id="msg">불러오는 중…</p>
+  <button type="button" class="go" id="login" hidden>Google로 로그인</button>
+  <div id="list"></div>
+  <h2 id="rh" hidden style="font-size:20px;margin-top:36px">최근 2주 결정</h2>
+  <ul class="recent" id="recent"></ul>
+</main>
+<script type="module">
+// 사장님 연결 신청 확인 (D-133). 허용 이메일(PM)만 서버가 응답한다. 등록증 사진은 결정하면 서버가 바로 지운다.
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getAuth, onAuthStateChanged, signInWithPopup, GoogleAuthProvider, signOut } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js';
+
+const API = 'https://asia-northeast3-kiwoot.cloudfunctions.net/owner';
+const $ = (id) => document.getElementById(id);
+let auth, user;
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const day = (ms) => (ms ? new Date(ms + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') : '');
+const ymd = (s) => (s && s.length === 8 ? `${s.slice(0, 4)}.${s.slice(4, 6)}.${s.slice(6)}` : s || '');
+const bnoFmt = (b) => (b && b.length === 10 ? `${b.slice(0, 3)}-${b.slice(3, 5)}-${b.slice(5)}` : b || '');
+const REASON = { blurry: '사진이 흐려요', mismatch: '고른 가게와 등록증이 달라요', other: '그 밖의 이유' };
+
+async function call(body) {
+  const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, idToken: await user.getIdToken() }) });
+  let j = {}; try { j = await r.json(); } catch (e) { /* 빈 응답 */ }
+  return { http: r.status, ...j };
+}
+
+function checks(c) {
+  const ul = el('ul', null, 'chk');
+  if (!c) return ul;
+  const nts = { match: c.stt === '01' ? '✅ 국세청: 번호·대표자·개업일 일치, 계속사업자' : `✅ 국세청 일치 (상태 코드 ${c.stt || '없음'})`,
+    skipped: '⚠ 국세청 확인 안 함 (키 없음) — 사진으로 확인', error: '⚠ 국세청 응답 없음 — 사진으로 확인' }[c.nts] || '⚠ 국세청 확인 못 함';
+  const rows = [nts,
+    c.storeKnown ? '✅ 가게 목록에 있는 가게' : '⚠ 가게 목록을 못 읽음 — 가게 이름을 직접 확인',
+    c.dupStore ? '⚠ 이 가게에 이미 다른 사장님이 연결돼 있음' : '✅ 이 가게에 연결된 사장님 없음',
+    c.dupBno ? '⚠ 같은 사업자번호가 다른 계정에 연결돼 있음' : '✅ 사업자번호 중복 없음',
+    c.dupImage ? '⚠ 전에 냈던 사진과 같은 사진' : '✅ 처음 보는 사진'];
+  for (const t of rows) ul.append(el('li', t));
+  return ul;
+}
+
+async function decide(a, decision, reason, card) {
+  let note = '';
+  if (reason === 'other') { note = (prompt('사장님께 보일 이유 한 줄 (80자까지)') || '').trim(); if (!note) return; }
+  let out = await call({ r: 'admin.decide', id: a.id, decision, reason, note });
+  if (out.error === 'store-taken') {
+    if (!confirm('이 가게에 이미 다른 사장님이 연결돼 있어요. 이 신청자로 옮길까요?')) return;
+    out = await call({ r: 'admin.decide', id: a.id, decision, reason, note, transfer: true });
+  }
+  if (out.http !== 200) { alert(`처리하지 못했어요 (${out.error || out.http})`); return; }
+  card.remove();
+  await load(false);
+}
+
+function card(a) {
+  const c = el('section', null, 'card');
+  c.append(el('h2', a.storeName || '(가게 이름 없음)'), el('p', `${a.storeArea || ''} · 가게 번호 ${a.storeId} · 신청 ${day(a.submittedAt)}`, 'area'));
+  const dl = el('dl');
+  for (const [k, v] of [['사업자번호', bnoFmt(a.bno)], ['대표자', a.pName], ['개업일', ymd(a.startDt)], ['연락 메일', a.email]]) dl.append(el('dt', k), el('dd', v));
+  c.append(dl, checks(a.check));
+  const img = el('img'); img.alt = '사업자등록증 사진'; c.append(img);
+  call({ r: 'admin.image', id: a.id }).then((o) => { if (o.dataUrl) img.src = o.dataUrl; else img.alt = '사진을 못 불러왔어요'; });
+  const acts = el('div', null, 'acts');
+  const b = (t, cls, fn) => { const x = el('button', t, cls); x.type = 'button'; x.addEventListener('click', fn); acts.append(x); };
+  b('승인', 'ok', () => decide(a, 'approve', '', c));
+  b('사진이 흐려요', '', () => decide(a, 'reject', 'blurry', c));
+  b('가게와 달라요', '', () => decide(a, 'reject', 'mismatch', c));
+  b('그 밖에 (한 줄)', '', () => decide(a, 'reject', 'other', c));
+  c.append(acts);
+  return c;
+}
+
+async function load(full = true) {
+  const out = await call({ r: 'admin.list' });
+  if (out.http === 403) { $('msg').textContent = '이 계정은 볼 수 없어요'; return; }
+  if (out.http !== 200) { $('msg').textContent = '연결이 느려요. 새로고침해 주세요'; return; }
+  $('msg').textContent = out.pending.length ? `확인할 신청 ${out.pending.length}건` : '확인할 신청이 없어요';
+  if (full) { $('list').innerHTML = ''; out.pending.forEach((a) => $('list').append(card(a))); }
+  $('recent').innerHTML = '';
+  $('rh').hidden = !out.recent.length;
+  for (const a of out.recent) {
+    const s = { approved: '승인', rejected: `거절 · ${REASON[a.reason] || ''}${a.note ? ' ' + a.note : ''}`, returned: '자동으로 돌려보냄' }[a.status] || a.status;
+    $('recent').append(el('li', `${day(a.decidedAt)} · ${a.storeName} · ${s}`));
+  }
+}
+
+(async () => {
+  let cfg;
+  try { cfg = await (await fetch(`${API}?r=config`)).json(); } catch (e) { $('msg').textContent = '연결이 느려요'; return; }
+  auth = getAuth(initializeApp({ apiKey: cfg.apiKey, authDomain: cfg.authDomain, projectId: cfg.projectId }));
+  $('login').addEventListener('click', () => signInWithPopup(auth, new GoogleAuthProvider()).catch(() => {}));
+  $('out').addEventListener('click', () => signOut(auth));
+  onAuthStateChanged(auth, async (x) => {
+    user = x; $('out').hidden = !x; $('login').hidden = !!x;
+    if (!x) { $('msg').textContent = 'PM 구글 계정으로 로그인해 주세요'; $('list').innerHTML = ''; $('recent').innerHTML = ''; return; }
+    $('msg').textContent = '불러오는 중…';
+    await load();
+  });
+})();
+</script>
+</body></html>
