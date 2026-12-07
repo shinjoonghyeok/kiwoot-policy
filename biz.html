@@ -42,7 +42,11 @@
 .picked span{color:var(--muted);font-size:14px}
 .picked button{all:unset;cursor:pointer;color:var(--accent);font-size:14.5px;white-space:nowrap}
 #prev{max-width:180px;border-radius:10px;border:1px solid var(--line)}
-.err{color:#A3263F;font-size:15px}
+.err{background:#FDECEF;border:1px solid #E9B7C4;color:#8E1F3A;border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.5}
+/* 고쳐야 할 칸: 빨간 테두리 + 그 칸 바로 아래 오류 상자, 화면 가운데로 (PM 2026-12-07 "빨간 글씨가 잘 안 띄어") */
+.form .bad:not(label){border-color:#C2405F!important;box-shadow:0 0 0 3px rgba(194,64,95,.16)}
+.form label.bad{color:#8E1F3A}
+.form label.bad input[type=file]{outline:2px solid #C2405F;outline-offset:4px;border-radius:6px}
 .note{background:#FBF1F4;border-radius:14px;padding:14px 16px;margin-top:20px;font-size:15.5px}
 .note b{font-family:var(--display);font-weight:400;font-size:17px;display:block}
 .btn[disabled]{opacity:.55}
@@ -279,8 +283,8 @@ $('img').addEventListener('change', async (e) => {
   image = ''; $('prev').hidden = true;
   const f = e.target.files && e.target.files[0];
   if (!f) return;
-  try { image = await shrink(f); $('prev').src = image; $('prev').hidden = false; setErr('ferr', ''); }
-  catch (err) { setErr('ferr', errText('bad-image')); }
+  try { image = await shrink(f); $('prev').src = image; $('prev').hidden = false; clearBad(); }
+  catch (err) { flag(errText('bad-image'), $('img')); }
 });
 $('bno').addEventListener('input', (e) => {
   const d = e.target.value.replace(/\D/g, '').slice(0, 10);
@@ -288,15 +292,42 @@ $('bno').addEventListener('input', (e) => {
 });
 
 // ── 신청 ──
-$('f').addEventListener('change', () => setErr('ferr', ''));
+// 오류는 고쳐야 할 칸 바로 아래에 상자로 띄우고, 그 칸을 화면 가운데로 옮긴다 (칸이 없는 오류는 신청하기 바로 위)
+const ferr = $('ferr'), sendBtn = $('send');
+function clearBad() { ferr.hidden = true; document.querySelectorAll('.form .bad').forEach((x) => x.classList.remove('bad')); }
+function flag(msg, field) {
+  clearBad();
+  ferr.textContent = msg; ferr.hidden = false;
+  const box = field ? (field.closest('label') || field) : null;
+  if (box) {
+    (field.type === 'file' || field.type === 'checkbox' ? box : field).classList.add('bad');
+    box.after(ferr);
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (field.type !== 'file' && field.type !== 'checkbox') field.focus({ preventScroll: true });
+  } else {
+    sendBtn.before(ferr);
+    ferr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+const FIELD = { 'bad-store': 'q', 'unknown-store': 'q', 'bad-name': 'rep', 'bad-date': 'sdt', 'bad-email': 'email', 'bad-image': 'img', 'consent-required': 'c1' };
+$('f').addEventListener('input', clearBad);
+$('f').addEventListener('change', clearBad);
 $('f').addEventListener('submit', async (e) => {
   e.preventDefault();
   const bno = $('bno').value.replace(/\D/g, ''), rep = $('rep').value.trim(), sdt = $('sdt').value.replace(/\D/g, ''), email = $('email').value.trim();
-  const miss = !picked ? '가게를 목록에서 골라 주세요' : bno.length !== 10 ? '사업자등록번호 10자리를 써 주세요' : !rep ? errText('bad-name')
-    : sdt.length !== 8 ? errText('bad-date') : !image ? '사업자등록증 사진을 골라 주세요' : !/^\S+@\S+\.\S+$/.test(email) ? errText('bad-email')
-    : !($('c1').checked && $('c2').checked) ? errText('consent-required') : '';
-  if (miss) { setErr('ferr', miss); return; }
-  setErr('ferr', '');
+  const checks = [
+    [!picked, region ? '가게 이름을 검색해 목록에서 눌러 주세요' : '지역부터 골라 주세요', region ? 'q' : 'rg'],
+    [bno.length !== 10, '사업자등록번호 10자리를 써 주세요', 'bno'],
+    [!rep, errText('bad-name'), 'rep'],
+    [sdt.length !== 8, errText('bad-date'), 'sdt'],
+    [!image, '사업자등록증 사진을 골라 주세요', 'img'],
+    [!/^\S+@\S+\.\S+$/.test(email), errText('bad-email'), 'email'],
+    [!$('c1').checked, '사장님 이용약관에 동의해 주세요', 'c1'],
+    [!$('c2').checked, '개인정보처리방침에 동의해 주세요', 'c2'],
+  ];
+  const miss = checks.find((c) => c[0]);
+  if (miss) { flag(miss[1], $(miss[2])); return; }
+  clearBad();
   const btn = $('send'); btn.disabled = true; btn.textContent = '보내는 중…';
   try {
     const out = await callMe({ r: 'apply', storeId: picked.id, regionCode: region.c, storeName: picked.name, storeArea: picked.dong,
@@ -304,9 +335,9 @@ $('f').addEventListener('submit', async (e) => {
     if (out.status === 'pending') { await refresh(); return; }
     if (out.status === 'returned') { applyView({ status: 'returned', reason: out.reason }); return; }
     if (out.error === 'already-owner') { await refresh(); return; }
-    setErr('ferr', errText(out.error));
+    flag(errText(out.error), FIELD[out.error] ? $(FIELD[out.error]) : null);
   } catch (err) {
-    setErr('ferr', errText());
+    flag(errText(), null);
   } finally { btn.disabled = false; btn.textContent = '신청하기'; }
 });
 
