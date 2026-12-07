@@ -17,7 +17,9 @@
 .biz h1{font-size:clamp(30px,7vw,40px)}
 .biz .lead{font-size:17px;margin-top:12px}
 .status{display:inline-block;margin-bottom:14px;font-size:14px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--white)}
+.top .side{display:flex;align-items:center;gap:14px}
 .top .side button{all:unset;cursor:pointer;font-size:15px;color:var(--muted);padding:8px 4px}
+.top .side .owner{font-family:var(--body);font-size:15px}
 .login{display:grid;gap:10px;margin-top:28px}
 .login button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:14px;font:18px var(--display);cursor:pointer;border:0}
 .login .kakao{background:#FEE500;color:rgba(0,0,0,.85)}
@@ -64,7 +66,7 @@
 <body>
 <header class="top">
   <a class="brand" href="owner"><img src="img/icon-192.png" alt="" width="36" height="36">기웃기웃 사장님</a>
-  <nav class="side"><button type="button" id="out" hidden>로그아웃</button></nav>
+  <nav class="side"><a class="owner" href="owner">사장님 안내</a><button type="button" id="out" hidden>로그아웃</button></nav>
 </header>
 
 <main class="biz">
