@@ -63,7 +63,7 @@ function checks(c) {
   const ul = el('ul', null, 'chk');
   if (!c) return ul;
   const nts = { match: c.stt === '01' ? '✅ 국세청: 번호·대표자·개업일 일치, 계속사업자' : `✅ 국세청 일치 (상태 코드 ${c.stt || '없음'})`,
-    skipped: '⚠ 국세청 확인 안 함 (키 없음) — 사진으로 확인', error: '⚠ 국세청 응답 없음 — 사진으로 확인' }[c.nts] || '⚠ 국세청 확인 못 함';
+    skipped: '⚠ 국세청 확인 안 함 (키 없음) — 사진으로 확인', error: `⚠ 국세청 응답 없음${c.ntsDetail ? ` (${c.ntsDetail})` : ''} — 사진으로 확인` }[c.nts] || '⚠ 국세청 확인 못 함';
   const rows = [nts,
     c.storeKnown ? '✅ 가게 목록에 있는 가게' : '⚠ 가게 목록을 못 읽음 — 가게 이름을 직접 확인',
     c.dupStore ? '⚠ 이 가게에 이미 다른 사장님이 연결돼 있음' : '✅ 이 가게에 연결된 사장님 없음',
