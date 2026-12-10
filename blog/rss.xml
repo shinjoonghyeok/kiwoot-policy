@@ -6,7 +6,14 @@
   <atom:link href="https://kiwoot.com/blog/rss.xml" rel="self" type="application/rss+xml"/>
   <description>기웃기웃을 더 잘 쓰는 방법과 기능 이야기 — 아파트 이웃이 먹어본 동네 맛집, 월간 기웃, 우리 아파트 투표.</description>
   <language>ko</language>
-  <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <lastBuildDate>Thu, 10 Dec 2026 09:00:00 +0900</lastBuildDate>
+  <item>
+    <title>루원시티 맛집, 서한이다음 이웃이 많이 간 가게 6곳</title>
+    <link>https://kiwoot.com/blog/ruwon-city</link>
+    <guid isPermaLink="true">https://kiwoot.com/blog/ruwon-city</guid>
+    <description>인천 서해구 루원시티 서한이다음 이웃이 기웃기웃에 많이 남긴 가게 6곳. 먹어봤어요·추천 수와 걸어서 걸리는 시간.</description>
+    <pubDate>Thu, 10 Dec 2026 09:00:00 +0900</pubDate>
+  </item>
   <item>
     <title>같은 동네 다른 아파트 이웃의 리뷰, 이렇게 보여요</title>
     <link>https://kiwoot.com/blog/dong-reviews</link>
