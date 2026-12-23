@@ -25,6 +25,29 @@
    }
   },
   {
+   "id": "newyear-2027",
+   "from": "2027-01-01",
+   "to": "2027-02-08",
+   "fall": "image",
+   "motion": "sway",
+   "fallImage": "https://kiwoot.com/season/newyear/fall.png",
+   "kiwoot": "https://kiwoot.com/season/newyear/kiwoot.png",
+   "label": {
+    "ko": "새해 복 많이 받아요",
+    "en": "Happy New Year",
+    "ja": "あけましておめでとう",
+    "zh": "新年快乐",
+    "es": "Feliz Año Nuevo"
+   },
+   "afterReview": {
+    "ko": "우리 아파트에 복이 내려요 ✨",
+    "en": "Good fortune is falling on your apartment ✨",
+    "ja": "マンションに福が降っています ✨",
+    "zh": "我们小区福气满满 ✨",
+    "es": "Cae buena suerte sobre tu edificio ✨"
+   }
+  },
+  {
    "id": "christmas-2027",
    "from": "2027-12-01",
    "to": "2027-12-31",
@@ -44,6 +67,29 @@
     "ja": "マンションに雪が降っています ❄️",
     "zh": "我们小区下雪了 ❄️",
     "es": "Está nevando en tu edificio ❄️"
+   }
+  },
+  {
+   "id": "newyear-2028",
+   "from": "2028-01-01",
+   "to": "2028-01-28",
+   "fall": "image",
+   "motion": "sway",
+   "fallImage": "https://kiwoot.com/season/newyear/fall.png",
+   "kiwoot": "https://kiwoot.com/season/newyear/kiwoot.png",
+   "label": {
+    "ko": "새해 복 많이 받아요",
+    "en": "Happy New Year",
+    "ja": "あけましておめでとう",
+    "zh": "新年快乐",
+    "es": "Feliz Año Nuevo"
+   },
+   "afterReview": {
+    "ko": "우리 아파트에 복이 내려요 ✨",
+    "en": "Good fortune is falling on your apartment ✨",
+    "ja": "マンションに福が降っています ✨",
+    "zh": "我们小区福气满满 ✨",
+    "es": "Cae buena suerte sobre tu edificio ✨"
    }
   },
   {
@@ -69,6 +115,29 @@
    }
   },
   {
+   "id": "newyear-2029",
+   "from": "2029-01-01",
+   "to": "2029-02-14",
+   "fall": "image",
+   "motion": "sway",
+   "fallImage": "https://kiwoot.com/season/newyear/fall.png",
+   "kiwoot": "https://kiwoot.com/season/newyear/kiwoot.png",
+   "label": {
+    "ko": "새해 복 많이 받아요",
+    "en": "Happy New Year",
+    "ja": "あけましておめでとう",
+    "zh": "新年快乐",
+    "es": "Feliz Año Nuevo"
+   },
+   "afterReview": {
+    "ko": "우리 아파트에 복이 내려요 ✨",
+    "en": "Good fortune is falling on your apartment ✨",
+    "ja": "マンションに福が降っています ✨",
+    "zh": "我们小区福气满满 ✨",
+    "es": "Cae buena suerte sobre tu edificio ✨"
+   }
+  },
+  {
    "id": "christmas-2029",
    "from": "2029-12-01",
    "to": "2029-12-31",
@@ -88,6 +157,29 @@
     "ja": "マンションに雪が降っています ❄️",
     "zh": "我们小区下雪了 ❄️",
     "es": "Está nevando en tu edificio ❄️"
+   }
+  },
+  {
+   "id": "newyear-2030",
+   "from": "2030-01-01",
+   "to": "2030-02-04",
+   "fall": "image",
+   "motion": "sway",
+   "fallImage": "https://kiwoot.com/season/newyear/fall.png",
+   "kiwoot": "https://kiwoot.com/season/newyear/kiwoot.png",
+   "label": {
+    "ko": "새해 복 많이 받아요",
+    "en": "Happy New Year",
+    "ja": "あけましておめでとう",
+    "zh": "新年快乐",
+    "es": "Feliz Año Nuevo"
+   },
+   "afterReview": {
+    "ko": "우리 아파트에 복이 내려요 ✨",
+    "en": "Good fortune is falling on your apartment ✨",
+    "ja": "マンションに福が降っています ✨",
+    "zh": "我们小区福气满满 ✨",
+    "es": "Cae buena suerte sobre tu edificio ✨"
    }
   },
   {
@@ -113,6 +205,29 @@
    }
   },
   {
+   "id": "newyear-2031",
+   "from": "2031-01-01",
+   "to": "2031-01-24",
+   "fall": "image",
+   "motion": "sway",
+   "fallImage": "https://kiwoot.com/season/newyear/fall.png",
+   "kiwoot": "https://kiwoot.com/season/newyear/kiwoot.png",
+   "label": {
+    "ko": "새해 복 많이 받아요",
+    "en": "Happy New Year",
+    "ja": "あけましておめでとう",
+    "zh": "新年快乐",
+    "es": "Feliz Año Nuevo"
+   },
+   "afterReview": {
+    "ko": "우리 아파트에 복이 내려요 ✨",
+    "en": "Good fortune is falling on your apartment ✨",
+    "ja": "マンションに福が降っています ✨",
+    "zh": "我们小区福气满满 ✨",
+    "es": "Cae buena suerte sobre tu edificio ✨"
+   }
+  },
+  {
    "id": "christmas-2031",
    "from": "2031-12-01",
    "to": "2031-12-31",
@@ -132,6 +247,29 @@
     "ja": "マンションに雪が降っています ❄️",
     "zh": "我们小区下雪了 ❄️",
     "es": "Está nevando en tu edificio ❄️"
+   }
+  },
+  {
+   "id": "newyear-2032",
+   "from": "2032-01-01",
+   "to": "2032-02-12",
+   "fall": "image",
+   "motion": "sway",
+   "fallImage": "https://kiwoot.com/season/newyear/fall.png",
+   "kiwoot": "https://kiwoot.com/season/newyear/kiwoot.png",
+   "label": {
+    "ko": "새해 복 많이 받아요",
+    "en": "Happy New Year",
+    "ja": "あけましておめでとう",
+    "zh": "新年快乐",
+    "es": "Feliz Año Nuevo"
+   },
+   "afterReview": {
+    "ko": "우리 아파트에 복이 내려요 ✨",
+    "en": "Good fortune is falling on your apartment ✨",
+    "ja": "マンションに福が降っています ✨",
+    "zh": "我们小区福气满满 ✨",
+    "es": "Cae buena suerte sobre tu edificio ✨"
    }
   },
   {
@@ -157,6 +295,29 @@
    }
   },
   {
+   "id": "newyear-2033",
+   "from": "2033-01-01",
+   "to": "2033-02-01",
+   "fall": "image",
+   "motion": "sway",
+   "fallImage": "https://kiwoot.com/season/newyear/fall.png",
+   "kiwoot": "https://kiwoot.com/season/newyear/kiwoot.png",
+   "label": {
+    "ko": "새해 복 많이 받아요",
+    "en": "Happy New Year",
+    "ja": "あけましておめでとう",
+    "zh": "新年快乐",
+    "es": "Feliz Año Nuevo"
+   },
+   "afterReview": {
+    "ko": "우리 아파트에 복이 내려요 ✨",
+    "en": "Good fortune is falling on your apartment ✨",
+    "ja": "マンションに福が降っています ✨",
+    "zh": "我们小区福气满满 ✨",
+    "es": "Cae buena suerte sobre tu edificio ✨"
+   }
+  },
+  {
    "id": "christmas-2033",
    "from": "2033-12-01",
    "to": "2033-12-31",
@@ -179,6 +340,29 @@
    }
   },
   {
+   "id": "newyear-2034",
+   "from": "2034-01-01",
+   "to": "2034-02-20",
+   "fall": "image",
+   "motion": "sway",
+   "fallImage": "https://kiwoot.com/season/newyear/fall.png",
+   "kiwoot": "https://kiwoot.com/season/newyear/kiwoot.png",
+   "label": {
+    "ko": "새해 복 많이 받아요",
+    "en": "Happy New Year",
+    "ja": "あけましておめでとう",
+    "zh": "新年快乐",
+    "es": "Feliz Año Nuevo"
+   },
+   "afterReview": {
+    "ko": "우리 아파트에 복이 내려요 ✨",
+    "en": "Good fortune is falling on your apartment ✨",
+    "ja": "マンションに福が降っています ✨",
+    "zh": "我们小区福气满满 ✨",
+    "es": "Cae buena suerte sobre tu edificio ✨"
+   }
+  },
+  {
    "id": "christmas-2034",
    "from": "2034-12-01",
    "to": "2034-12-31",
@@ -198,6 +382,29 @@
     "ja": "マンションに雪が降っています ❄️",
     "zh": "我们小区下雪了 ❄️",
     "es": "Está nevando en tu edificio ❄️"
+   }
+  },
+  {
+   "id": "newyear-2035",
+   "from": "2035-01-01",
+   "to": "2035-02-09",
+   "fall": "image",
+   "motion": "sway",
+   "fallImage": "https://kiwoot.com/season/newyear/fall.png",
+   "kiwoot": "https://kiwoot.com/season/newyear/kiwoot.png",
+   "label": {
+    "ko": "새해 복 많이 받아요",
+    "en": "Happy New Year",
+    "ja": "あけましておめでとう",
+    "zh": "新年快乐",
+    "es": "Feliz Año Nuevo"
+   },
+   "afterReview": {
+    "ko": "우리 아파트에 복이 내려요 ✨",
+    "en": "Good fortune is falling on your apartment ✨",
+    "ja": "マンションに福が降っています ✨",
+    "zh": "我们小区福气满满 ✨",
+    "es": "Cae buena suerte sobre tu edificio ✨"
    }
   },
   {
