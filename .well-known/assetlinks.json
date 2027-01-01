@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.twoguns.kiwoot",
+      "sha256_cert_fingerprints": ["E3:75:67:31:89:46:F2:F1:78:2D:AC:26:9A:2D:4D:50:CD:1D:C7:80:2D:B7:11:1D:A1:34:AB:1C:F1:FB:C0:33"]
+    }
+  }
+]
